@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Background Task Processing</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Background Task Processing Demo</h2>
+
+<input
+    type="text"
+    id="taskName"
+    placeholder="Enter Task Name">
+
+<button onclick="startTask()">
+    Start Task
+</button>
+
+<p id="result"></p>
+
+<script>
+
+async function startTask() {
+
+    const taskName =
+        document.getElementById(
+            "taskName"
+        ).value;
+
+    const response = await fetch(
+        "http://localhost:3000/start-task",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body: JSON.stringify({
+                taskName
+            })
+        }
+    );
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "result"
+    ).innerHTML =
+        data.message;
+}
+
+</script>
+
+</body>
+</html>
